@@ -1,0 +1,395 @@
+{
+  "run_type": "offline_telemetry_replay",
+  "input": {
+    "path": "data/processed/fleet_telemetry_processed.csv",
+    "records": 43573,
+    "frames": 251,
+    "drones": 250,
+    "duration_s": 25.1,
+    "spoofed_records": 1307,
+    "blackout_records": 500
+  },
+  "latency": {
+    "samples": 251,
+    "mean_ms": 17.7003,
+    "p50_ms": 18.3671,
+    "p95_ms": 21.3899,
+    "max_ms": 29.2545,
+    "over_50ms": 0,
+    "under_50ms": true,
+    "budget_ms": 50.0,
+    "agent2_mean_ms": 7.7932,
+    "agent3_mean_ms": 0.4925,
+    "agent2_feature_precompute_ms": 67.1038,
+    "ground_truth_label_precompute_ms": 1158.7896,
+    "agent1_feature_mean_ms": 1.705,
+    "agent1_inference_mean_ms": 4.0721,
+    "measured_scope": "per-frame agents, feature extraction and command assembly; excludes offline preprocessing and disk writes",
+    "frames_over_budget": [],
+    "slowest_frames": [
+      {
+        "frame_id": 103,
+        "total_ms": 29.2545,
+        "agent2_ms": 8.1402,
+        "blackout_inference_ms": 1.259,
+        "agent1_features_ms": 9.8046,
+        "agent1_inference_ms": 4.6787
+      },
+      {
+        "frame_id": 80,
+        "total_ms": 26.1924,
+        "agent2_ms": 11.7768,
+        "blackout_inference_ms": 2.4437,
+        "agent1_features_ms": 3.3696,
+        "agent1_inference_ms": 4.5695
+      },
+      {
+        "frame_id": 45,
+        "total_ms": 25.429,
+        "agent2_ms": 7.6625,
+        "blackout_inference_ms": 5.633,
+        "agent1_features_ms": 2.5828,
+        "agent1_inference_ms": 4.7261
+      },
+      {
+        "frame_id": 81,
+        "total_ms": 23.7885,
+        "agent2_ms": 6.1942,
+        "blackout_inference_ms": 3.5783,
+        "agent1_features_ms": 2.8442,
+        "agent1_inference_ms": 4.4388
+      },
+      {
+        "frame_id": 95,
+        "total_ms": 22.4651,
+        "agent2_ms": 7.8243,
+        "blackout_inference_ms": 1.7585,
+        "agent1_features_ms": 4.1749,
+        "agent1_inference_ms": 4.9183
+      }
+    ]
+  },
+  "agents": {
+    "agent1_prioritization": {
+      "samples": 1481,
+      "accuracy": 0.993923,
+      "labels": [
+        "0",
+        "1",
+        "2"
+      ],
+      "confusion_matrix": {
+        "0": {
+          "0": 1226,
+          "1": 1,
+          "2": 0
+        },
+        "1": {
+          "0": 4,
+          "1": 227,
+          "2": 2
+        },
+        "2": {
+          "0": 0,
+          "1": 2,
+          "2": 19
+        }
+      },
+      "per_class": {
+        "0": {
+          "support": 1227,
+          "precision": 0.996748,
+          "recall": 0.999185
+        },
+        "1": {
+          "support": 233,
+          "precision": 0.986957,
+          "recall": 0.974249
+        },
+        "2": {
+          "support": 21,
+          "precision": 0.904762,
+          "recall": 0.904762
+        }
+      },
+      "critical_commands": 6173,
+      "high_commands": 23333,
+      "evaluation": "last_20_percent_of_frames; features_use_sanitized_sensor_positions"
+    },
+    "agent2_spoofing": {
+      "samples": 8674,
+      "accuracy": 0.999424,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": {
+        "0": {
+          "0": 8403,
+          "1": 2
+        },
+        "1": {
+          "0": 3,
+          "1": 266
+        }
+      },
+      "per_class": {
+        "0": {
+          "support": 8405,
+          "precision": 0.999643,
+          "recall": 0.999762
+        },
+        "1": {
+          "support": 269,
+          "precision": 0.992537,
+          "recall": 0.988848
+        }
+      },
+      "precision_spoofed": 0.992537,
+      "recall_spoofed": 0.988848,
+      "false_positives": 2,
+      "false_negatives": 3,
+      "threshold": 0.5,
+      "evaluation": "holdout_by_drone_id"
+    },
+    "agent3_blackout": {
+      "frames": 500,
+      "blackout_drones": 25,
+      "rmse_m": 1.106768,
+      "baseline_rmse_m": 2.8425,
+      "rmse_reduction_pct": 61.0636,
+      "mean_inference_latency_ms": 0.4925,
+      "max_error_cases": [
+        {
+          "frame_id": 41,
+          "drone_id": 201,
+          "error_m": 8.340879440307617
+        },
+        {
+          "frame_id": 40,
+          "drone_id": 201,
+          "error_m": 7.643913269042969
+        },
+        {
+          "frame_id": 39,
+          "drone_id": 201,
+          "error_m": 6.9046783447265625
+        },
+        {
+          "frame_id": 38,
+          "drone_id": 201,
+          "error_m": 6.175424098968506
+        },
+        {
+          "frame_id": 37,
+          "drone_id": 201,
+          "error_m": 5.437453746795654
+        },
+        {
+          "frame_id": 36,
+          "drone_id": 201,
+          "error_m": 4.734203815460205
+        },
+        {
+          "frame_id": 35,
+          "drone_id": 201,
+          "error_m": 4.055657386779785
+        },
+        {
+          "frame_id": 144,
+          "drone_id": 241,
+          "error_m": 3.5666017532348633
+        },
+        {
+          "frame_id": 143,
+          "drone_id": 241,
+          "error_m": 3.5146617889404297
+        },
+        {
+          "frame_id": 34,
+          "drone_id": 201,
+          "error_m": 3.4182846546173096
+        }
+      ]
+    }
+  },
+  "failure_analysis": {
+    "agent1_misclassifications": [
+      {
+        "frame_id": 200,
+        "drone_id": 95,
+        "actual_urgency": 2,
+        "predicted_urgency": 1,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 200,
+        "drone_id": 107,
+        "actual_urgency": 2,
+        "predicted_urgency": 1,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 205,
+        "drone_id": 147,
+        "actual_urgency": 0,
+        "predicted_urgency": 1,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 208,
+        "drone_id": 110,
+        "actual_urgency": 1,
+        "predicted_urgency": 0,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 208,
+        "drone_id": 147,
+        "actual_urgency": 1,
+        "predicted_urgency": 0,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 209,
+        "drone_id": 10,
+        "actual_urgency": 1,
+        "predicted_urgency": 0,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 209,
+        "drone_id": 22,
+        "actual_urgency": 1,
+        "predicted_urgency": 0,
+        "position_source": "last_trusted_fallback"
+      },
+      {
+        "frame_id": 211,
+        "drone_id": 86,
+        "actual_urgency": 1,
+        "predicted_urgency": 2,
+        "position_source": "live_gps"
+      },
+      {
+        "frame_id": 211,
+        "drone_id": 228,
+        "actual_urgency": 1,
+        "predicted_urgency": 2,
+        "position_source": "live_gps"
+      }
+    ],
+    "agent2_holdout_errors": [
+      {
+        "frame_id": 0,
+        "drone_id": 70,
+        "actual_spoof": 1,
+        "predicted_spoof": 0,
+        "probability": 0.444847,
+        "failure_type": "false_negative"
+      },
+      {
+        "frame_id": 0,
+        "drone_id": 112,
+        "actual_spoof": 1,
+        "predicted_spoof": 0,
+        "probability": 0.444847,
+        "failure_type": "false_negative"
+      },
+      {
+        "frame_id": 1,
+        "drone_id": 70,
+        "actual_spoof": 0,
+        "predicted_spoof": 1,
+        "probability": 0.882216,
+        "failure_type": "false_positive"
+      },
+      {
+        "frame_id": 1,
+        "drone_id": 112,
+        "actual_spoof": 0,
+        "predicted_spoof": 1,
+        "probability": 0.862453,
+        "failure_type": "false_positive"
+      },
+      {
+        "frame_id": 65,
+        "drone_id": 185,
+        "actual_spoof": 1,
+        "predicted_spoof": 0,
+        "probability": 0.04438,
+        "failure_type": "false_negative"
+      }
+    ],
+    "agent3_largest_position_errors": [
+      {
+        "frame_id": 41,
+        "drone_id": 201,
+        "error_m": 8.340879440307617
+      },
+      {
+        "frame_id": 40,
+        "drone_id": 201,
+        "error_m": 7.643913269042969
+      },
+      {
+        "frame_id": 39,
+        "drone_id": 201,
+        "error_m": 6.9046783447265625
+      },
+      {
+        "frame_id": 38,
+        "drone_id": 201,
+        "error_m": 6.175424098968506
+      },
+      {
+        "frame_id": 37,
+        "drone_id": 201,
+        "error_m": 5.437453746795654
+      },
+      {
+        "frame_id": 36,
+        "drone_id": 201,
+        "error_m": 4.734203815460205
+      },
+      {
+        "frame_id": 35,
+        "drone_id": 201,
+        "error_m": 4.055657386779785
+      },
+      {
+        "frame_id": 144,
+        "drone_id": 241,
+        "error_m": 3.5666017532348633
+      },
+      {
+        "frame_id": 143,
+        "drone_id": 241,
+        "error_m": 3.5146617889404297
+      },
+      {
+        "frame_id": 34,
+        "drone_id": 201,
+        "error_m": 3.4182846546173096
+      }
+    ]
+  },
+  "simulator_interface": {
+    "input": "data/processed/fleet_telemetry_processed.csv",
+    "output_commands": "results/ai_simulator_commands.csv",
+    "command_schema": [
+      "frame_id",
+      "timestamp",
+      "drone_id",
+      "x_m",
+      "y_m",
+      "z_m",
+      "urgency",
+      "command",
+      "spoof_probability",
+      "sensor_state",
+      "position_source"
+    ],
+    "transport": "CSV replay/export; live Gazebo Transport is not enabled by this script"
+  }
+}

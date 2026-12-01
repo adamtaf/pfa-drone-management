@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Mission IA · Démo multi-agents</title>
+<style>
+body{margin:0;background:#08121f;color:#e5f2ff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px}h1{font-size:clamp(2rem,5vw,4rem);line-height:1.04;margin:.25em 0}
+.tag{color:#56e0c3;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:26px 0}
+.card,section{background:#111f30;border:1px solid #263d52;border-radius:16px;padding:18px}
+.value{font-size:2rem;font-weight:750;color:#56e0c3}.muted{color:#9bb2c8}
+svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #263d52}th{color:#56e0c3}
+.pass{color:#56e0c3}.fail{color:#ff7373}code{color:#ffc86b}
+</style><main><div class="tag">Mission autonome · 10 Hz</div>
+<h1>Une flotte. Trois agents.<br>Une seule boucle de décision.</h1>
+<p class="muted">Rejeu télémétrique de 251 frames / 25.1 s,
+43573 observations, sur les modèles entraînés du projet.</p>
+<div class="grid">
+<div class="card"><div class="muted">Latence moyenne / frame</div><div class="value">17.7003 ms</div></div>
+<div class="card"><div class="muted">Pire frame</div><div class="value">29.2545 ms</div></div>
+<div class="card"><div class="muted">Spoofing détecté (test)</div><div class="value">98.88%</div></div>
+<div class="card"><div class="muted">Erreur blackout (RMSE)</div><div class="value">1.11 m</div></div>
+</div>
+<section><h2>Budget temps réel · seuil strict &lt; 50 ms</h2>
+<svg viewBox="0 0 1000 260" role="img" aria-label="Latence par frame">
+<line x1="40" x2="960" y1="30.0" y2="30.0" stroke="#ff7373" stroke-dasharray="8 7"/>
+<polyline points="40.0,180.8 43.7,173.7 47.4,164.6 51.0,162.1 54.7,161.5 58.4,161.0 62.1,156.5 65.8,156.7 69.4,157.8 73.1,156.5 76.8,156.1 80.5,157.6 84.2,156.1 87.8,157.7 91.5,169.7 95.2,162.7 98.9,157.4 102.6,157.9 106.2,157.8 109.9,158.2 113.6,155.0 117.3,157.8 121.0,151.3 124.6,156.0 128.3,153.6 132.0,153.4 135.7,150.3 139.4,154.0 143.0,155.3 146.7,153.8 150.4,153.7 154.1,141.1 157.8,149.9 161.4,148.8 165.1,148.6 168.8,154.0 172.5,152.4 176.2,149.3 179.8,158.3 183.5,155.4 187.2,151.9 190.9,147.8 194.6,147.5 198.2,153.8 201.9,149.3 205.6,128.3 209.3,149.8 213.0,149.7 216.6,149.3 220.3,148.4 224.0,152.7 227.7,154.0 231.4,152.1 235.0,151.5 238.7,156.6 242.4,159.7 246.1,154.3 249.8,153.1 253.4,153.8 257.1,155.8 260.8,150.8 264.5,157.9 268.2,157.2 271.8,156.3 275.5,151.6 279.2,156.0 282.9,156.0 286.6,152.8 290.2,154.7 293.9,155.5 297.6,152.6 301.3,154.8 305.0,155.7 308.6,154.5 312.3,147.1 316.0,161.9 319.7,155.4 323.4,146.7 327.0,150.2 330.7,144.3 334.4,125.2 338.1,134.8 341.8,140.2 345.4,159.1 349.1,159.7 352.8,155.2 356.5,160.8 360.2,153.9 363.8,152.3 367.5,151.7 371.2,151.4 374.9,152.2 378.6,151.8 382.2,144.6 385.9,148.4 389.6,140.1 393.3,157.6 397.0,156.4 400.6,153.8 404.3,154.3 408.0,154.6 411.7,157.8 415.4,157.4 419.0,113.0 422.7,155.0 426.4,155.1 430.1,150.1 433.8,151.6 437.4,150.8 441.1,151.8 444.8,155.0 448.5,152.6 452.2,150.8 455.8,151.6 459.5,148.1 463.2,150.0 466.9,163.3 470.6,158.4 474.2,152.8 477.9,148.5 481.6,149.0 485.3,155.7 489.0,151.3 492.6,152.8 496.3,141.9 500.0,148.0 503.7,156.2 507.4,153.9 511.0,156.2 514.7,149.8 518.4,153.0 522.1,157.0 525.8,152.2 529.4,160.7 533.1,163.8 536.8,159.9 540.5,158.2 544.2,155.9 547.8,154.4 551.5,153.0 555.2,152.2 558.9,156.2 562.6,154.1 566.2,155.3 569.9,157.4 573.6,158.2 577.3,157.2 581.0,158.4 584.6,159.6 588.3,159.9 592.0,159.8 595.7,157.2 599.4,157.6 603.0,154.8 606.7,160.6 610.4,164.2 614.1,160.7 617.8,165.7 621.4,164.1 625.1,166.1 628.8,162.8 632.5,159.6 636.2,160.9 639.8,162.8 643.5,160.6 647.2,161.0 650.9,158.8 654.6,161.7 658.2,162.2 661.9,161.2 665.6,161.3 669.3,165.4 673.0,159.5 676.6,165.3 680.3,166.9 684.0,165.8 687.7,166.4 691.4,176.0 695.0,172.7 698.7,167.6 702.4,168.6 706.1,172.6 709.8,179.5 713.4,172.2 717.1,169.4 720.8,166.1 724.5,167.5 728.2,167.6 731.8,168.5 735.5,163.6 739.2,167.8 742.9,169.7 746.6,181.1 750.2,163.0 753.9,166.8 757.6,167.4 761.3,166.2 765.0,159.8 768.6,173.6 772.3,171.6 776.0,173.0 779.7,172.3 783.4,173.7 787.0,172.0 790.7,180.7 794.4,171.1 798.1,187.9 801.8,187.1 805.4,190.5 809.1,190.9 812.8,191.9 816.5,180.8 820.2,160.8 823.8,149.2 827.5,143.5 831.2,157.0 834.9,150.3 838.6,179.9 842.2,180.5 845.9,165.3 849.6,163.0 853.3,156.0 857.0,141.2 860.6,155.4 864.3,141.6 868.0,150.5 871.7,144.7 875.4,154.6 879.0,150.7 882.7,184.2 886.4,169.2 890.1,155.2 893.8,143.9 897.4,144.7 901.1,158.6 904.8,146.7 908.5,150.8 912.2,148.6 915.8,172.6 919.5,156.6 923.2,190.3 926.9,188.7 930.6,192.6 934.2,193.0 937.9,193.0 941.6,193.9 945.3,188.2 949.0,193.6 952.6,192.9 956.3,190.1 960.0,174.0" fill="none" stroke="#56e0c3" stroke-width="2.5"/>
+<text x="45" y="22" fill="#9bb2c8">latence de la boucle, ms · seuil 50 ms en rouge</text>
+</svg><p class="pass">
+0 frame(s) à 50 ms ou plus — BUDGET RESPECTÉ.</p></section>
+<div class="grid">
+<section><h2>Agent 1 · priorisation</h2><p>6173 ordres critiques P0,
+23333 ordres P1.</p></section>
+<section><h2>Agent 2 · cybersécurité</h2><p>Précision 99.25% ·
+rappel 98.88% · FP 2 · FN 3.</p></section>
+<section><h2>Agent 3 · blackout</h2><p>500 positions estimées en autonomie.
+RMSE linéaire de référence : 2.8425 m.</p></section></div>
+<section><h2>Journal de mission · une ligne sur dix frames</h2>
+<table><thead><tr><th>Frame</th><th>Drones</th><th>P0</th><th>Alertes GPS</th><th>Blackouts</th><th>Latence</th></tr></thead>
+<tbody><tr><td>0</td><td>250</td><td>23</td><td>0</td><td>0</td><td>12.2878 ms</td></tr><tr><td>10</td><td>250</td><td>66</td><td>6</td><td>0</td><td>18.4848 ms</td></tr><tr><td>20</td><td>250</td><td>34</td><td>14</td><td>0</td><td>18.7519 ms</td></tr><tr><td>30</td><td>250</td><td>40</td><td>8</td><td>2</td><td>19.0853 ms</td></tr><tr><td>40</td><td>250</td><td>44</td><td>9</td><td>7</td><td>19.5352 ms</td></tr><tr><td>50</td><td>250</td><td>38</td><td>9</td><td>8</td><td>19.3262 ms</td></tr><tr><td>60</td><td>250</td><td>39</td><td>9</td><td>4</td><td>19.7986 ms</td></tr><tr><td>70</td><td>250</td><td>45</td><td>9</td><td>2</td><td>19.3392 ms</td></tr><tr><td>80</td><td>250</td><td>33</td><td>7</td><td>4</td><td>26.1924 ms</td></tr><tr><td>90</td><td>250</td><td>48</td><td>4</td><td>5</td><td>19.6487 ms</td></tr><tr><td>100</td><td>249</td><td>29</td><td>7</td><td>2</td><td>18.8559 ms</td></tr><tr><td>110</td><td>247</td><td>45</td><td>13</td><td>3</td><td>18.7589 ms</td></tr><tr><td>120</td><td>243</td><td>35</td><td>12</td><td>3</td><td>20.2416 ms</td></tr><tr><td>130</td><td>226</td><td>40</td><td>3</td><td>2</td><td>19.2559 ms</td></tr><tr><td>140</td><td>199</td><td>28</td><td>6</td><td>3</td><td>19.4574 ms</td></tr><tr><td>150</td><td>171</td><td>15</td><td>10</td><td>1</td><td>17.5381 ms</td></tr><tr><td>160</td><td>150</td><td>10</td><td>3</td><td>2</td><td>16.7925 ms</td></tr><tr><td>170</td><td>123</td><td>9</td><td>5</td><td>2</td><td>17.1641 ms</td></tr><tr><td>180</td><td>101</td><td>2</td><td>2</td><td>0</td><td>15.3483 ms</td></tr><tr><td>190</td><td>83</td><td>4</td><td>3</td><td>0</td><td>15.5621 ms</td></tr><tr><td>200</td><td>60</td><td>0</td><td>1</td><td>0</td><td>14.2414 ms</td></tr><tr><td>210</td><td>49</td><td>1</td><td>3</td><td>0</td><td>9.522 ms</td></tr><tr><td>220</td><td>34</td><td>0</td><td>2</td><td>0</td><td>16.755 ms</td></tr><tr><td>230</td><td>25</td><td>0</td><td>1</td><td>0</td><td>15.2009 ms</td></tr><tr><td>240</td><td>10</td><td>0</td><td>0</td><td>0</td><td>9.9211 ms</td></tr><tr><td>250</td><td>1</td><td>0</td><td>1</td><td>0</td><td>14.0086 ms</td></tr></tbody></table>
+<p class="muted">Commandes complètes : <code>ai_simulator_commands.csv</code> · métriques et cas d'erreur :
+<code>ai_simulator_demo.json</code>.</p></section></main></html>
